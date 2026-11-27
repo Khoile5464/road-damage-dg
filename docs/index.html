@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư viện rdd · tài liệu rdd</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="side" aria-label="Mục lục">
+<a class="brand" href="index.html">rdd <span>0.0.1</span></a>
+<ul><li><a href="index.html" aria-current="page">Bắt đầu</a><ul><li><a href="#scope">Phạm vi hiện tại</a></li><li><a href="#install">Cài đặt</a></li><li><a href="#quickstart">Bắt đầu nhanh</a></li><li><a href="#cli">Dòng lệnh</a></li></ul></li><li><a href="data-model.html">Cấu trúc dữ liệu</a></li><li><a href="dataset.html">rdd.dataset</a></li><li><a href="plots.html">rdd.plots</a></li><li><a href="config.html">rdd.config</a></li></ul>
+</nav>
+<main>
+<h1>Thư viện rdd</h1>
+<p class="lead">Công cụ đọc và phân tích RDD2022 cho đề tài phát hiện, phân đoạn hư hỏng mặt đường xuyên quốc gia với domain generalization (YOLO, RT-DETR). Dùng được trong notebook và dòng lệnh.</p>
+<h2 id="scope">Phạm vi hiện tại</h2><div class="scroll"><table><thead><tr><th>Module</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody><tr><td><a href="dataset.html"><code>rdd.dataset</code></a></td><td>Đọc annotation, bảng tóm tắt, tiện ích ảnh</td><td>Dùng được</td></tr><tr><td><a href="plots.html"><code>rdd.plots</code></a></td><td>Biểu đồ phân tích và xem ảnh kèm box</td><td>Dùng được</td></tr><tr><td><a href="config.html"><code>rdd.config</code></a></td><td>Đường dẫn dự án và cấu hình log</td><td>Dùng được</td></tr><tr><td><code>rdd.features</code>, <code>rdd.modeling</code></td><td>Đặc trưng, train, predict</td><td>Chưa cài đặt (khung template)</td></tr></tbody></table></div><div class="note">Thư viện chưa chuyển dữ liệu sang định dạng YOLO.</div><h2 id="install">Cài đặt</h2><p>Cần Python 3.11 và <code>uv</code>. Chọn đúng một extra theo phiên bản CUDA của driver.</p><pre><code>uv sync --extra cu130   # driver CUDA &gt;= 13.0
+uv sync --extra cu128   # driver CUDA 12.8 - 12.9
+uv sync --extra cpu     # không có GPU</code></pre><div class="note">Không chạy <code>uv sync</code> thiếu <code>--extra</code>: trên Windows torch sẽ là bản CPU.</div><p>Trên Kaggle dùng torch có sẵn: <code>pip install -e .</code></p><p>Dữ liệu RDD2022 giải nén vào <code>data/raw/RDD2022/</code>. Thư viện tự tìm thư mục từng nước, kể cả khi giải nén lồng thành <code>RDD2022/RDD2022/&lt;Nước&gt;/&lt;Nước&gt;/</code>.</p><h2 id="quickstart">Bắt đầu nhanh</h2><p>Trong notebook, chọn kernel <code>.venv</code>:</p><pre><code>%load_ext autoreload
+%autoreload 2
+
+from rdd import dataset, plots</code></pre><pre><code>images, boxes = dataset.load_annotations()
+dataset.summarize_domains(images, boxes)</code></pre><pre><code>plots.plot_class_counts(boxes, normalize=True)</code></pre><pre><code>plots.show_samples(images, boxes, domain=&quot;India&quot;, label=&quot;D40&quot;, n=6)</code></pre><div class="note">Lần nạp đầu tiên đọc hàng chục nghìn file XML nên có thể mất khoảng 10 phút. Kết quả được cache trong <code>data/interim/</code>, các lần sau đọc từ CSV.</div><p>Notebook mẫu: <code>notebooks/1.0-kl-eda.ipynb</code>.</p><h2 id="cli">Dòng lệnh</h2><pre><code>uv run --no-sync python -m rdd.dataset --refresh   # tạo lại cache, in tóm tắt
+uv run --no-sync python -m rdd.plots               # xuất biểu đồ vào reports/figures/</code></pre><div class="scroll"><table><thead><tr><th>Lệnh</th><th>Tuỳ chọn</th><th>Mặc định</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><code>rdd.dataset</code></td><td><code>--root</code></td><td><code>data/raw/RDD2022</code></td><td>Thư mục dữ liệu thô</td></tr><tr><td><code>rdd.dataset</code></td><td><code>--cache-dir</code></td><td><code>data/interim</code></td><td>Nơi lưu cache</td></tr><tr><td><code>rdd.dataset</code></td><td><code>--refresh</code></td><td>tắt</td><td>Đọc lại từ XML</td></tr><tr><td><code>rdd.plots</code></td><td><code>--output-dir</code></td><td><code>reports/figures</code></td><td>Nơi lưu PNG</td></tr><tr><td><code>rdd.plots</code></td><td><code>--refresh</code></td><td>tắt</td><td>Đọc lại từ XML</td></tr><tr><td><code>rdd.plots</code></td><td><code>--stats-per-domain</code></td><td>200</td><td>Số ảnh mẫu mỗi nước cho thống kê ảnh</td></tr></tbody></table></div>
+<nav class="pager"><span></span><a href="data-model.html">Cấu trúc dữ liệu →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cấu trúc dữ liệu · tài liệu rdd</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="side" aria-label="Mục lục">
+<a class="brand" href="index.html">rdd <span>0.0.1</span></a>
+<ul><li><a href="index.html">Bắt đầu</a></li><li><a href="data-model.html" aria-current="page">Cấu trúc dữ liệu</a><ul><li><a href="#constants">Domain và class</a></li><li><a href="#images">Bảng images (một dòng mỗi ảnh)</a></li><li><a href="#boxes">Bảng boxes (một dòng mỗi box)</a></li></ul></li><li><a href="dataset.html">rdd.dataset</a></li><li><a href="plots.html">rdd.plots</a></li><li><a href="config.html">rdd.config</a></li></ul>
+</nav>
+<main>
+<h1>Cấu trúc dữ liệu</h1>
+<p class="lead">Hầu hết hàm nhận hai DataFrame <code>images</code> và <code>boxes</code> do <code>dataset.load_annotations</code> trả về. Hai bảng nối với nhau qua <code>domain</code>, <code>split</code>, <code>image_id</code>.</p>
+<h2 id="constants">Domain và class</h2><p><code>dataset.DOMAINS</code> gồm 7 bộ dữ liệu của 6 nước (Trung Quốc có hai): <code>China_Drone</code>, <code>China_MotorBike</code>, <code>Czech</code>, <code>India</code>, <code>Japan</code>, <code>Norway</code>, <code>United_States</code>. <code>dataset.SPLITS</code> là <code>train</code> và <code>test</code>.</p><div class="scroll"><table><thead><tr><th>Class (dataset.CLASSES)</th><th>Tên (dataset.CLASS_NAMES)</th></tr></thead><tbody><tr><td><code>D00</code></td><td>nứt dọc</td></tr><tr><td><code>D10</code></td><td>nứt ngang</td></tr><tr><td><code>D20</code></td><td>nứt da cá sấu</td></tr><tr><td><code>D40</code></td><td>ổ gà</td></tr></tbody></table></div><p>Annotation còn có nhãn khác (ví dụ <code>D44</code>, <code>D50</code>, <code>Repair</code>). Chúng vẫn nằm trong <code>boxes</code> với <code>is_core = False</code>.</p><h2 id="images">Bảng images (một dòng mỗi ảnh)</h2><div class="scroll"><table><thead><tr><th>Cột</th><th>Mô tả</th></tr></thead><tbody><tr><td><code>domain</code></td><td>Tên bộ dữ liệu theo nước</td></tr><tr><td><code>split</code></td><td><code>train</code> hoặc <code>test</code></td></tr><tr><td><code>image_id</code></td><td>Tên file không đuôi</td></tr><tr><td><code>rel_path</code></td><td>Đường dẫn ảnh tương đối so với <code>root</code></td></tr><tr><td><code>img_w</code>, <code>img_h</code></td><td>Kích thước theo XML; NaN với test</td></tr><tr><td><code>n_boxes</code></td><td>Số box mọi nhãn; NA với test</td></tr><tr><td><code>n_core_boxes</code></td><td>Số box thuộc 4 class; NA với test</td></tr><tr><td><code>path</code></td><td>Đường dẫn ảnh đầy đủ</td></tr></tbody></table></div><div class="note">Test set chính thức không có annotation, nên không có box và kích thước.</div><h2 id="boxes">Bảng boxes (một dòng mỗi box)</h2><div class="scroll"><table><thead><tr><th>Cột</th><th>Mô tả</th></tr></thead><tbody><tr><td><code>domain</code>, <code>split</code>, <code>image_id</code></td><td>Khoá nối với <code>images</code></td></tr><tr><td><code>label</code></td><td>Nhãn gốc trong XML</td></tr><tr><td><code>xmin</code>, <code>ymin</code>, <code>xmax</code>, <code>ymax</code></td><td>Toạ độ pixel, gốc ở góc trên trái</td></tr><tr><td><code>img_w</code>, <code>img_h</code></td><td>Kích thước ảnh chứa box</td></tr><tr><td><code>box_w</code>, <code>box_h</code></td><td>Rộng và cao tính bằng pixel</td></tr><tr><td><code>is_core</code></td><td>Nhãn thuộc <code>D00</code>, <code>D10</code>, <code>D20</code>, <code>D40</code></td></tr><tr><td><code>is_valid</code></td><td><code>box_w &gt; 0</code> và <code>box_h &gt; 0</code></td></tr><tr><td><code>cx</code>, <code>cy</code></td><td>Tâm box chuẩn hoá theo ảnh (0 đến 1)</td></tr><tr><td><code>area_ratio</code></td><td>Diện tích box / diện tích ảnh; NaN nếu box lỗi</td></tr><tr><td><code>aspect</code></td><td>Rộng / cao; NaN nếu box lỗi</td></tr></tbody></table></div><p>Lọc box dùng được cho phân tích hình học:</p><pre><code>core = boxes[boxes[&quot;is_core&quot;] &amp; boxes[&quot;is_valid&quot;]]</code></pre>
+<nav class="pager"><a href="index.html">← Bắt đầu</a><a href="dataset.html">rdd.dataset →</a></nav>
+</main>
+</body>
+</html>

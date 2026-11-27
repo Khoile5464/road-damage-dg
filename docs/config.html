@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rdd.config · tài liệu rdd</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="side" aria-label="Mục lục">
+<a class="brand" href="index.html">rdd <span>0.0.1</span></a>
+<ul><li><a href="index.html">Bắt đầu</a></li><li><a href="data-model.html">Cấu trúc dữ liệu</a></li><li><a href="dataset.html">rdd.dataset</a></li><li><a href="plots.html">rdd.plots</a></li><li><a href="config.html" aria-current="page">rdd.config</a><ul><li><a href="#paths">Đường dẫn</a></li><li><a href="#behaviour">Khi được import</a></li></ul></li></ul>
+</nav>
+<main>
+<h1>rdd.config</h1>
+<p class="lead">Đường dẫn dùng chung. Module được nạp tự động khi <code>import rdd</code>.</p>
+<h2 id="paths">Đường dẫn</h2><div class="scroll"><table><thead><tr><th>Hằng số</th><th>Trỏ tới</th></tr></thead><tbody><tr><td><code>PROJ_ROOT</code></td><td>thư mục gốc dự án</td></tr><tr><td><code>DATA_DIR</code></td><td><code>data/</code></td></tr><tr><td><code>RAW_DATA_DIR</code></td><td><code>data/raw/</code></td></tr><tr><td><code>INTERIM_DATA_DIR</code></td><td><code>data/interim/</code></td></tr><tr><td><code>PROCESSED_DATA_DIR</code></td><td><code>data/processed/</code></td></tr><tr><td><code>EXTERNAL_DATA_DIR</code></td><td><code>data/external/</code></td></tr><tr><td><code>MODELS_DIR</code></td><td><code>models/</code></td></tr><tr><td><code>REPORTS_DIR</code></td><td><code>reports/</code></td></tr><tr><td><code>FIGURES_DIR</code></td><td><code>reports/figures/</code></td></tr></tbody></table></div><p><code>dataset.RDD2022_DIR</code> là <code>RAW_DATA_DIR / &quot;RDD2022&quot;</code>.</p><pre><code>from rdd.config import FIGURES_DIR, RAW_DATA_DIR</code></pre><h2 id="behaviour">Khi được import</h2><ul><li>Nạp biến môi trường từ file <code>.env</code> nếu có.</li><li>Ghi <code>PROJ_ROOT</code> ra log.</li><li>Nếu có <code>tqdm</code>, log của loguru đi qua <code>tqdm.write</code> để không phá thanh tiến độ.</li></ul>
+<nav class="pager"><a href="plots.html">← rdd.plots</a></nav>
+</main>
+</body>
+</html>

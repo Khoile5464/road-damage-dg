@@ -1,0 +1,90 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "rdd"
+version = "0.0.1"
+description = "Cross-country road damage detection and segmentation with domain generalization using YOLO and RT-DETR."
+authors = [
+  { name = "Khoi Le" },
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = "~=3.11.0"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License"
+]
+dependencies = [
+    "ipython",
+    "jupyterlab",
+    "loguru",
+    "matplotlib",
+    "notebook",
+    "numpy",
+    "pandas",
+    "pip",
+    "pytest",
+    "python-dotenv",
+    "ruff",
+    "scikit-learn",
+    "tqdm",
+    "typer",
+    "ultralytics>=8.4.220",
+]
+
+[project.optional-dependencies]
+cpu = ["torch" , "torchvision"]
+cu128 = ["torch", "torchvision"]
+cu130 = ["torch==2.14.1", "torchvision==0.29.1"]
+
+[tool.uv]
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "cu128"},
+        { extra = "cu130"},
+    ],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", "extra" = "cpu" },
+    { index = "pytorch-cu128", "extra" = "cu128" },
+    { index = "pytorch-cu130", "extra" = "cu130" },
+]
+
+torchvision = [
+    { index = "pytorch-cpu", "extra" = "cpu" },
+    { index = "pytorch-cu128", "extra" = "cu128" },
+    { index = "pytorch-cu130", "extra" = "cu130" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+line-length = 99
+src = ["rdd"]
+include = ["pyproject.toml", "rdd/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["rdd"]
+force-sort-within-sections = true
+
